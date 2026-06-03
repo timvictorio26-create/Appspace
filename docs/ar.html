@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f97316">
+  <link rel="manifest" href="manifest.json">
+  <title>ARViewer - View in Your Space</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body class="ar-place-page">
+  <div class="ar-place-container">
+    <div class="ar-place-header">
+      <a href="index.html" class="back-link">&larr; Back</a>
+      <h1 id="ar-place-title">Loading...</h1>
+    </div>
+
+    <model-viewer
+      id="mv"
+      camera-controls
+      touch-action="pan-y"
+      shadow-intensity="1"
+      exposure="1"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto"
+      ar-placement="floor"
+      alt="3D model">
+      <button slot="ar-button" id="ar-button" class="btn btn-ar btn-large">
+        View in your space
+      </button>
+      <div id="ar-progress" class="ar-progress-bar" slot="progress-bar">
+        <div class="ar-progress-fill"></div>
+      </div>
+    </model-viewer>
+
+    <div id="ar-place-hint" class="ar-place-hint">
+      Tap <strong>View in your space</strong>, then point your camera at the floor and tap to place the model.
+    </div>
+    <div id="ar-place-error" class="status error hidden"></div>
+  </div>
+
+  <script type="module" src="js/ar.js"></script>
+</body>
+</html>

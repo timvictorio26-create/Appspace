@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f97316">
+  <link rel="manifest" href="manifest.json">
+  <title>ARViewer - 3D Model</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="viewer-page">
+  <div class="viewer-container">
+    <div class="viewer-header">
+      <a href="index.html" class="back-link">&larr; Back</a>
+      <h1 id="viewer-title">Loading...</h1>
+    </div>
+    <div id="viewer-canvas-container">
+      <canvas id="viewer-canvas"></canvas>
+    </div>
+    <div id="viewer-controls">
+      <p>Drag to rotate &middot; Pinch to zoom &middot; Two fingers to pan</p>
+      <p class="axis-legend">
+        <span class="axis-x">X &rarr;</span>
+        <span class="axis-y">Y &rarr;</span>
+        <span class="axis-z">Z &uarr;</span>
+        <span class="axis-qr">Grey = QR code (table surface)</span>
+      </p>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>
